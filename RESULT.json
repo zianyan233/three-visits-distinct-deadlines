@@ -1,0 +1,22 @@
+{
+  "status": "SOLVED",
+  "headline": "Three Visits with Distinct Deadlines Are Strongly NP-Complete",
+  "theorems": [
+    "Strong NP-completeness for distinct positive deadlines d with 222N/1472 < d < 2N, as in ICALP 2026 article 122 Conjecture 62.",
+    "Pinwheel.Source.conjecture62_reduction: the constructed set has 1472L deadlines, all in (222L,2880L], and is feasible iff the balanced numerical matching instance has a solution."
+  ],
+  "lean_files": [
+    "lean/PinModel.lean",
+    "lean/PinBands.lean",
+    "lean/PinCalendar.lean",
+    "lean/PinCover.lean",
+    "lean/PinCut.lean",
+    "lean/PinPadding.lean",
+    "lean/PinReduction.lean"
+  ],
+  "verify_cmd": [
+    "python3 -B verification/verify.py",
+    "cd lean && lake exe cache get && lake build ThreeVisits"
+  ],
+  "scope": "The constructed-set cardinality, bounds and both implications are formal. The external strong NP-hardness theorem, cost of the reduction on unary inputs and NP verification are ordinary mathematical arguments."
+}

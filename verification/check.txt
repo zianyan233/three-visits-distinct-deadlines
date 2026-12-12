@@ -1,0 +1,3 @@
+All balanced instances on 1..6, list size 1..3: 79 YES, 24 NO, 12 pairwise disjoint.
+Total task rows verified: 1520576
+NO inputs checked for cut profile only; the universal reverse implication is not inferred from experiments.

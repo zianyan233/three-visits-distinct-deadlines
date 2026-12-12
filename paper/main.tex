@@ -1,0 +1,204 @@
+\documentclass[10pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+\usepackage{lmodern}
+\usepackage[a4paper,top=24mm,bottom=24mm,left=27mm,right=27mm,headheight=14pt,headsep=7mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{153A54}
+\definecolor{accent}{HTML}{14645D}
+\usepackage[unicode,colorlinks=true,urlcolor=accent,linkcolor=ink,citecolor=ink]{hyperref}
+\hypersetup{pdftitle={Three Visits with Distinct Deadlines Are Strongly NP-Complete},pdfauthor={Yuanhongde Wang}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt plus 1pt minus 0.5pt}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\sct}[2]{\par\vspace{3pt}{\color{ink}\Large\bfseries #1\quad #2}\par\vspace{2pt}}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\qend}{\hfill\(\square\)}
+\newcommand{\band}[2]{(#1,#2]_L}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\tot}{\sigma}
+\newcommand{\DD}{\mathcal{D}}
+\newcommand{\NM}{\textsc{NMTS}}
+\newcommand{\TV}{\textsc{3-Visits}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\hbox to\textwidth{\small\color{ink}%
+Yuanhongde Wang\hfil Three visits with distinct deadlines}}%
+\let\@evenhead\@oddhead\def\@oddfoot{\hbox to\textwidth{\small\color{ink}%
+Finite pinwheel scheduling\hfil\thepage}}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\raggedbottom
+\begin{document}
+\fontsize{11.7pt}{15.4pt}\selectfont
+\thispagestyle{plain}
+{\small\color{accent}\bfseries PREPRINT \enspace / \enspace VERSION 1.0.0 \hfill 12 December 2026}
+\par\vspace{5pt}
+{\huge\color{ink}\bfseries Three Visits with Distinct Deadlines\\[4pt]Are Strongly NP-Complete}\par
+\vspace{4pt}
+{\large Yuanhongde Wang}\quad
+\href{https://orcid.org/0009-0002-0915-1481}{\small 0009-0002-0915-1481}
+
+\lead{Abstract.} We reduce numerical matching with target sums to finite pinwheel scheduling with exactly three visits per task. The output is a set, not a multiset. A system of tight prefix counts pins certain first visits at their deadlines. At a doubled and tripled deadline collision, the possible one-slot displacement is blocked by an odd predecessor. This places an upper bound on the sum of the second visits of selected tasks. A different prefix gives a lower bound on the sum of their third visits. Balance forces all corresponding gaps to be exact. The reduction proves Conjecture 62 of Kanellopoulos, Mitropoulos, Pergaminelis and Tolias [2].
+
+\sct{1}{Problem and theorem}
+For a set \(\DD\) of \(N\) distinct positive integer deadlines, identify each task with its deadline \(d\). A solution to \TV{} assigns it three slots \(p_d<q_d<r_d\). All slots together must form a permutation of \(1,\ldots,3N\), and
+\[
+ p_d\le d,\qquad q_d-p_d\le d,\qquad r_d-q_d\le d.
+ \tag{1}
+\]
+There is no deadline after the third occurrence. This is [1, Definition 4] in the extended version and [2, Definition 2] with \(k=3\).
+
+\lead{Theorem 1.} \emph{\TV{} is strongly NP-complete even on sets of distinct deadlines with \(222N/1472<d<2N\) for every task.}
+
+Two visits admit a polynomial-time algorithm for sets, even though multiplicity two suffices for hardness [1, 2]. The distinct-deadline question for three visits appears in [1] and as [2, Conjecture 62]. Our argument uses neither a sorted-first-visit rule nor a canonical form for arbitrary schedules.
+
+\lead{Starting problem.} For a finite set \(A\) write \(\tot A=\sum_{a\in A}a\). Given positive integer sets \(A,B,C\) of the same size \(n\ge1\) with \(\tot A+\tot B=\tot C\), \NM{} asks for a partition into triples \(a+b=c\), one element from each set. Hulett, Will and Woeginger [3, Corollary 8] prove strong NP-hardness even with all \(3n\) entries distinct. Their appendix uses the missing row--color pairs, missing column--color pairs and empty cells of a partial Latin square. The color terms cancel in the aggregate, and each row and column contributes once per empty cell, so the total-sum premise is met. We only require that each set separately has no repetitions.
+
+\newpage
+\sct{2}{The reduction}
+Let \(L=\max(A\cup B\cup C)\), so \(n\le L\). Throughout, \(\band{u}{v}\) means the integers strictly above \(uL\) and at most \(vL\). Endpoints in expressions such as \(2d-1\) are \emph{not} scaled. All intervals and sets below are computed without knowing a matching.
+
+\lead{Pad and reflect.} Append \(a=b=2L+j,\ c=4L+2j\) for \(1\le j\le 6L-n\). This keeps the three lists internally distinct and balanced. These triples extend a matching. Conversely, every old target must use old summands because it is at most \(L\); there are exactly enough old summands. Reflect the three padded lists into
+\[
+ X=\{480L+1-2a\},\qquad Y=\{876L-2b\},\qquad Z=\{1356L+1-2c\}.
+ \tag{2}
+\]
+The braced expressions range over their respective padded lists. We have
+\[
+ |X|=|Y|=|Z|=6L,\quad \tot X+\tot Y=\tot Z,\quad
+ x+y=z\ \Longleftrightarrow\ a+b=c.
+\]
+Indeed the padded summands are at most \(8L\), the padded targets at most \(16L\), and all are positive. Thus \(X\subseteq\band{462}{480}\), \(Y\subseteq\band{858}{876}\) consists of even numbers, and \(Z\subseteq\band{1320}{1356}\) consists of odd numbers.
+
+\lead{The first five groups.} Use every number in the following disjoint sets as a deadline:
+\[
+\begin{array}{rcl@{\qquad}r}
+\text{group}& &\text{deadlines}&\text{size}\\ \hline
+P&=&\band{222}{440}&218L\\
+X&=&\text{the first reflected list}&6L\\
+E&=&\band{660}{858}&198L\\
+F&=&\band{858}{960}\mathbin{\backslash} Y&96L\\
+J&=&\band{960}{1320}\ \cup\ R&372L
+\end{array}
+\]
+Here \(R\) is the set of odd numbers in \(\band{1320}{1356}\) outside \(Z\); it has \(18L-6L=12L\) members. For \(d\in J\), put
+\[
+ b(d)=
+ \begin{cases}
+ 2d-1,&2d=3f\text{ for some }f\in F,\\
+ 2d,&\text{otherwise}.
+ \end{cases}
+ \tag{3}
+\]
+\lead{The last group.} Reserve the following slots, using \(kF=\{kf:f\in F\}\):
+\[
+ V=2F\ \cup\ \{2d+240L-1:d\in\band{840}{858}\}\
+ \cup\ 3F\ \cup\ \{b(d):d\in J\}.
+\]
+Then add the fresh deadlines \(T=\band{1716}{2880}\mathbin{\backslash} V\). The four pieces of \(V\) are disjoint: \(2F\) ends at \(1920L\), the second piece is odd between \(1920L\) and \(1956L\), and \(3F\) starts above \(2574L\). The values \(b(d)>1920L\) increase strictly, miss \(3F\), and are odd only at slots \(3f-1>2574L\). Hence \(|V|=(96+18+96+372)L=582L\), so \(|T|=582L\). Our output \(\DD=P\cup X\cup E\cup F\cup J\cup T\) has \(N=1472L\) deadlines.
+
+\newpage
+\sct{3}{A timetable that always covers the slots}
+For a finite set \(S\), let \(\rk_S(d)=|\{i\in S:i\le d\}|\). Choose arbitrary bijections \(p:X\to\band{430}{433}\cup\band{436}{439}\), \(y:X\to Y\) and \(z:X\to Z\). Call the following the \emph{nominal} timetable. It need not satisfy every gap constraint. In the table the entries \(p,q,r\) denote the first, second and third slots.
+\begin{center}
+\renewcommand{\arraystretch}{1.27}
+\begin{tabular}{r|rrr}
+deadline \(d\) in & \(p\)&\(q\)&\(r\)\\ \hline
+\(\band{222}{225}\)&\(d-10L\)&\(d+211L\)&\(d+432L\)\\
+\(\band{225}{437}\)&\(d-225L\)&\(d-7L\)&\(d+217L\)\\
+\(\band{437}{440}\)&\(d-222L\)&\(d+2L\)&\(d+220L\)\\
+\(X\)&\(p(d)\)&\(y(d)\)&\(z(d)\)\\
+\(\band{660}{678}\)&\(d\)&\(2d\)&\(d+876L\)\\
+\(\band{678}{840}\)&\(d\)&\(d+678L\)&\(d+876L\)\\
+\(\band{840}{858}\)&\(d\)&\(d+678L\)&\(2d+240L-1\)\\
+\(F\)&\(d\)&\(2d\)&\(3d\)\\
+\(J\)&\(d\)&\(b(d)\)&\(2880L+\rk_J(d)\)\\
+\(T\)&\(d\)&\(3252L+\rk_T(d)\)&\(3834L+\rk_T(d)\)
+\end{tabular}
+\end{center}
+\lead{Lemma 2.} \emph{The table covers every slot exactly once. It is feasible whenever \(d+y(d)=z(d)\) on \(X\).}
+
+\lead{Proof.} The first appearances from \(P\) fill \(\band{0}{218}\). Their second appearances fill \(\band{218}{430}\), \(\band{433}{436}\) and \(\band{439}{442}\), leaving the two prescribed blocks for \(p(X)\); the third appearances fill \(\band{442}{660}\). From \(660L+1\) to \(1320L\) we use first appearances at their deadlines except for the slots \(Y\), occupied by \(y(X)\). In \(\band{1320}{1356}\), all even positions are second appearances from \(\band{660}{678}\); the odd ones are \(R\) and \(z(X)\). The other second appearances of \(E\) fill \(\band{1356}{1536}\). Its thirds from \(d\le840L\) fill \(\band{1536}{1716}\). Next come the reserved slots \(V\) and first appearances of \(T\). The final three rank blocks have lengths \(372L,582L,582L\), ending at \(4416L=3N\).
+
+For \(P\) the consecutive gap pairs in table order are \(L(221,221)\), \(L(218,224)\) and \(L(224,218)\), all admissible. For \(X\), \(p(d)\le439L<d\) and \(y(d)-p(d)<446L<d\); the last gap is exact under the matching. For the three \(E\)-rows the final gaps are \(876L-d,198L,d-438L-1\), and all first gaps are \(d\) or \(678L\). For \(F\) all bounds are tight. For \(J\) use \(b(d)\ge2d-1\) and \(\rk_J(d)\le d-960L\), giving \(2880L+\rk_J(d)\le 1920L+d\le3d-1\). For \(T\), use \(\rk_T(d)\le d-1716L\), so the second slot is at most \(d+1536L\); the last gap is \(582L\). All rows increase strictly.\qend
+
+\newpage
+\sct{4}{What every feasible schedule must do}
+For \(u\ge0\) let \(A(u)\) count pairs \((d,k)\) with \(d\in\DD,\ k\in\{1,2,3\}\) and \(kd\le u\). The \(k\)-th occurrence must be at or before its \emph{absolute bound} \(kd\), by (1). If \(A(u)=u\), these occurrences fill all of the first \(u\) slots. Every other occurrence must then lie strictly after \(u\).
+
+\lead{Lemma 3 (tight cuts).} \emph{We have \(A(1320L)=1320L\). Furthermore \(A(u)=u\) whenever \(2574L\le u\le2880L\) and \(6\nmid u+1\).}
+
+\lead{Proof.} At \(1320L\) the counted occurrences are three from each \(P\), two from each \(X\), and the first from every deadline in \(\band{660}{1320}\mathbin{\backslash} Y\). Their count is \(654L+12L+654L\). At \(2574L\) compare absolute bounds with the nominal timetable: all three visits of \(P,X,E\), the first two of \(F\), the first of \(J,T\) whenever its deadline is at most the cut, and the second of \(J\) for \(2d\le2574L\) are counted. These are exactly the slots through the cut, independently of the matching. In particular a displaced \(b(d)=3f-1\) is strictly above this cut.
+
+From \(2574L+1\) to \(2880L\), the nominal occupants are thirds of \(F\), seconds of \(J\) and firsts of \(T\). Every absolute bound is equal to the slot, except when \(2d=3f\), in which case one bound is a single slot later. Only at \(u=3f-1\) in such a collision can the count fall short. Then \(6\mid u+1\). This counting argument only uses the occupancy of the nominal timetable; it does not assume a feasible matching.\qend
+
+\lead{Lemma 4 (no slips).} \emph{Every feasible schedule has \(p_f=f\) for each \(f\in F\).}
+
+\lead{Proof.} If \(f\) is odd, the cut \(3f-1\) is tight by Lemma 3, so \(r_f=3f\). Thus \(p_f=f\). If \(f\) is even, the cut \(3f-2\) is tight; hence \(r_f\ge3f-1\) and \(p_f\ge f-1\). Now \(f-1>858L\) is odd, and all holes \(Y\) are even. Consequently \(f-1\in F\), and the previous case already occupies slot \(f-1\). The only remaining possibility is \(p_f=f\).\qend
+
+\lead{An actual collision.} Take \(f=880L\) and \(d=1320L\). The former cannot be a hole since \(Y\) ends at \(876L\); the latter belongs to \(J\). Both the third occurrence of \(f\) and the second occurrence of \(d\) have absolute bound \(2640L\). The nominal table moves the latter to \(2640L-1\). The cut at that slot is not tight. Nevertheless \(2640L-2\) is tight, and \(880L-1\) is already occupied by the task with that deadline. So no schedule can start \(f\) one slot early. This is why the construction uses only even holes in \(Y\).
+
+\lead{Second visits.} Let \(Q=\{q_x:x\in X\}\) in an arbitrary feasible schedule. Since \(q_x\le2x\le960L\), Lemma 4 shows that every element of \(Q\mathbin{\backslash} Y\) is at most \(858L\). Every element of \(Y\) is larger. Since \(|Q|=|Y|\),
+\[
+ \tot Q\le\tot Y,\qquad\text{with equality only when }Q=Y. \tag{4}
+\]
+
+\newpage
+\sct{5}{Recovering the matching}
+\lead{Third visits.} Write \(S=\{r_x:x\in X\}\) and \(I=\band{1320}{1356}\). Each \(3x>1320L\), so by Lemma 3 every element of \(S\) lies after \(1320L\). For each \(i\in I\mathbin{\backslash} Z\) identify a required occurrence with absolute bound exactly \(i\): if \(i\) is even, take the second visit of \(i/2\in E\); if \(i\) is odd, take the first visit of \(i\in R\). Call the corresponding actual slot \(g(i)\). By tightness,
+\[
+ 1320L<g(i)\le i.
+\]
+The set \(G\) of these slots has size \(|I|-|Z|\) and is disjoint from \(S\). Since \(G\cup S\) consists of \(|I|\) distinct integers strictly above \(1320L\), its sum is at least \(\tot I\), with equality only for \(G\cup S=I\). Also \(\tot G\le\tot(I\mathbin{\backslash} Z)\), with equality only when each \(g(i)=i\). Subtracting gives
+\[
+ \tot S\ge\tot Z,\qquad\text{with equality only when }S=Z. \tag{5}
+\]
+This does not require that the last visits were known in advance to stay in \(I\).
+
+\lead{Balance.} By (1), (4), (5) and (2),
+\[
+ \tot Z\ \le\ \tot S\ \le\ \tot Q+\tot X\ \le\ \tot Y+\tot X\ =\ \tot Z .
+\]
+Every inequality is an equality. In particular \(Q=Y\), \(S=Z\), and \(q_x+x=r_x\) for every \(x\in X\), since no individual slack is negative. These triples form the required matching. Undoing the reflection and discarding padding recovers a solution of the original instance. Lemma 2 proves the converse. Thus the triples read from all feasible schedules are precisely the possible matchings of the reflected lists. There need not be a unique schedule extending a matching.
+
+\lead{Complexity and conclusion.} This is a many-one reduction on the strongly hard, polynomially bounded numerical instances of [3], or equivalently starting from their unary encoding. The construction depends only on input sets. It can enumerate the constant number of ranges, form the images, and mark the reserved and excluded entries in arrays indexed by \(O(L)\) integers. Every index and arithmetic value is \(O(L)\); even replacing all array operations by scans gives polynomial bit complexity in the unary input size. We do not claim polynomial dependence on \(\log L\) for arbitrary binary instances.
+
+There are \(1472L\) distinct deadlines, each strictly above \(222L\) and at most \(2880L<2N\). Thus the problem is NP-hard under the claimed restrictions, with all output numbers linearly bounded in \(N\). A length-\(3N\) list is checked in polynomial time by tracking counts and previous positions, proving membership in NP and Theorem 1.\qend
+
+\newpage
+\sct{6}{Verification and scope}
+\lead{Formal statement.} The accompanying Lean 4 development uses finite sets of natural numbers. A visit is a pair \((d,k)\), with \(d\) a deadline and \(1\le k\le3\). A schedule gives a positive strictly increasing row satisfying (1) for each task and maps the full visit domain onto the slot interval. Both sets have cardinality \(3N\); the induced map is therefore injective. This representation neither orders the first visits nor permits idle slots.
+
+\lead{Proof map.} The statement \texttt{Pinwheel.Source.conjecture62\_reduction} proves for every balanced set input bounded by positive \(L\) the exact output cardinality, the deadline bounds and the equivalence of feasibility with numerical matching. No feasible timetable, matching or guessed layout appears among its hypotheses. The code only needs the lower bound \(A(u)\ge u\) at a tight cut: feasibility gives the reverse inequality.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.26}
+\begin{tabular}{ll}
+\textbf{Module}&\textbf{Main responsibility}\\ \hline
+\texttt{PinModel} & Schedules, image sums, tight-prefix exclusion\\
+\texttt{PinBands} & Disjoint deadline bands, reserved slots, exact sizes\\
+\texttt{PinCalendar} & Piecewise timetable and per-row bounds\\
+\texttt{PinCover} & Coverage at every slot, including all boundaries\\
+\texttt{PinCut} & Necessary cuts, pinned first visits and both sum comparisons\\
+\texttt{PinPadding} & Padding, matching restriction and relabeling\\
+\texttt{PinReduction} & Reflection, balance and final reduction theorem
+\end{tabular}
+\end{center}
+The formalization proves the construction and equivalence for arbitrary input size. The hardness of the starting problem [3], bit-cost analysis and NP verification argument are ordinary mathematical reasoning, not formalized complexity theory.
+
+\lead{Independent arithmetic check.} The Python verifier considers all positive, internally distinct, balanced lists treated as sets of sizes one through three over \(1,\ldots,6\). It enumerates all source pairings and independently checks every nominal table and every constructed witness, including its inverse and prefix counts. There are 79 positive and 24 negative inputs. For negative inputs it checks only the cut and timetable properties, not target infeasibility by exhaustive search. No general conclusion rests on these finite tests.
+
+\sct{}{References}
+{\small
+[1] S. Kanellopoulos, C. Pergaminelis, M. Kokkou, E. Markou and A. Pagourtzis.
+Finite Pinwheel Scheduling: the \(k\)-Visits Problem. \emph{SODA 2026}, 355--371.
+\href{https://doi.org/10.1137/1.9781611978971.16}{doi:10.1137/1.9781611978971.16}.
+Extended version: \href{https://arxiv.org/abs/2507.11681v5}{arXiv:2507.11681v5}, Sections 2.2 and 7.
+
+[2] S. Kanellopoulos, G. Mitropoulos, C. Pergaminelis and T. Tolias.
+Hardness, Tractability and Density Thresholds of Finite Pinwheel Scheduling Variants.
+\emph{ICALP 2026}, LIPIcs 374, Article 122.\newline \href{https://doi.org/10.4230/LIPIcs.ICALP.2026.122}{doi:10.4230/LIPIcs.ICALP.2026.122}. See Definition 2 and Section 7, Conjecture 62.
+
+[3] H. Hulett, T. G. Will and G. J. Woeginger. Multigraph realizations of degree sequences: Maximization is easy, minimization is hard. \emph{Operations Research Letters} 36(5), 594--596, 2008. \href{https://doi.org/10.1016/j.orl.2008.05.004}{doi:10.1016/j.orl.2008.05.004}. See the appendix, Corollary 8.
+}
+\end{document}

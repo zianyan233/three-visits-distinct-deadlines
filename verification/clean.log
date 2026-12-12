@@ -1,0 +1,19 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+✔ [785/792] Built PinModel (1.5s)
+✔ [786/792] Built PinBands (2.8s)
+✔ [787/792] Built PinPadding (1.9s)
+✔ [788/792] Built PinCalendar (13s)
+✔ [789/792] Built PinCover (8.0s)
+ℹ [790/792] Built PinCut (1.0s)
+info: PinCut.lean:222:0: 'Pinwheel.Shape.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [791/792] Built PinReduction (1.7s)
+info: PinReduction.lean:122:0: 'Pinwheel.Shape.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PinReduction.lean:123:0: 'Pinwheel.Shape.tight_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PinReduction.lean:124:0: 'Pinwheel.Shape.F_rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PinReduction.lean:125:0: 'Pinwheel.Shape.Q_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PinReduction.lean:126:0: 'Pinwheel.Shape.Last_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PinReduction.lean:127:0: 'Pinwheel.Shape.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PinReduction.lean:128:0: 'Pinwheel.Source.pad_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PinReduction.lean:129:0: 'Pinwheel.Source.reflected_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PinReduction.lean:130:0: 'Pinwheel.Source.conjecture62_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (792 jobs).

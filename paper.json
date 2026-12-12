@@ -1,0 +1,19 @@
+{
+  "title": "Three Visits with Distinct Deadlines Are Strongly NP-Complete",
+  "authors": [
+    {
+      "given-names": "Yuanhongde",
+      "family-names": "Wang",
+      "orcid": "https://orcid.org/0009-0002-0915-1481"
+    }
+  ],
+  "date": "2026-12-12",
+  "version": "1.0.0",
+  "status": "preprint",
+  "license": "MIT",
+  "pdf": "paper/main.pdf",
+  "tex": "paper/main.tex",
+  "abstract": "We prove ICALP 2026 Conjecture 62: with distinct positive deadlines, deciding whether all jobs can occur exactly three times subject to their deadlines is strongly NP-complete. The reduction retains the bound (222/1472) N < d < 2N.",
+  "verification": "Seven Lean 4.33.1 modules formalize the balanced matching reduction, its output bounds, and both correctness directions. The source hardness theorem and membership in NP are justified in the manuscript. An independent exact checker replays the finite tests.",
+  "aiDisclosure": "AI tools assisted research, writing, and formal verification. This is a preprint, not peer review."
+}
