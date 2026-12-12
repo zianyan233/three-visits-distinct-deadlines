@@ -1,5 +1,7 @@
 # Three Visits with Distinct Deadlines Are Strongly NP-Complete
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25132530.svg)](https://doi.org/10.5281/zenodo.25132530)
+
 **Yuanhongde Wang** · [ORCID](https://orcid.org/0009-0002-0915-1481) · [Preprint](paper/main.pdf) · [Proof audit](verification/REVIEW.md)
 
 For each of **N distinct positive integer deadlines** d, assign three occurrences p < q < r. The occurrences must fill positions 1 through 3N exactly once and satisfy p ≤ d, q − p ≤ d and r − q ≤ d. There is no constraint after the third visit.
